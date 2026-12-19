@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>키워드 분석 · Dolmaro Tools</title>
-  <meta name="description" content="이레한의원 네이버 검색 첫 페이지 노출 모니터링 — 쇼그렌증후군, 구강작열감증후군">
+  <meta name="description" content="이레한의원 네이버 검색 첫 페이지 노출 모니터링 — 구강작열감증후군, 쇼그렌증후군 외 자가면역질환 12개 갈래">
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" type="image/png" href="../../icons/favicon.png">
   <link rel="stylesheet" href="../../css/back-link.css">
@@ -44,7 +44,7 @@
 
           <div class="help-block">
             <h3>🟢 자동 실행 (기본)</h3>
-            <p>매주 <strong>월요일·금요일 오전 10시</strong>에 PC가 자동으로 Chrome을 열어 네이버 검색을 돌고 <strong>실제 첫 페이지 노출</strong>을 확인합니다. 약 30~40분 소요. 수면모드라도 Windows가 깨워 실행합니다.</p>
+            <p>매주 <strong>월요일·금요일 오전 10시</strong>에 PC가 자동으로 Chrome을 열어 네이버 검색을 돌고 <strong>실제 첫 페이지 노출</strong>을 확인합니다. 키워드 1,381개 기준 약 6~7시간 소요(키워드 1개당 17초쯤). 수면모드라도 Windows가 깨워 실행합니다.</p>
           </div>
 
           <div class="help-block">
@@ -66,7 +66,7 @@
               <li>주소창에 이 경로를 붙여넣고 엔터:<br>
                 <code>C:\dolmaro-tools\apps\keyword-analyzer\monitor</code></li>
               <li><code>run_and_push.bat</code> 을 더블클릭</li>
-              <li>Chrome이 자동으로 열리고 30~40분 뒤 결과가 이 페이지에 자동 반영</li>
+              <li>Chrome이 자동으로 열리고 6~7시간쯤 뒤 결과가 이 페이지에 자동 반영</li>
             </ol>
             <p><strong>방법 B — Windows 작업 스케줄러에서 즉시 실행:</strong></p>
             <ol>
@@ -78,11 +78,14 @@
 
           <div class="help-block">
             <h3>✏️ 키워드 추가·수정하고 싶을 때</h3>
-            <p>아래 두 파일을 메모장(또는 Claude Code)에 열어서 편집:</p>
+            <p>아래 폴더의 질환별 파일을 메모장(또는 Claude Code)에 열어서 편집:</p>
             <ul>
-              <li><code>C:\dolmaro-tools\apps\keyword-analyzer\keywords\shogren.json</code> — 쇼그렌증후군</li>
-              <li><code>C:\dolmaro-tools\apps\keyword-analyzer\keywords\oral_burning.json</code> — 구강작열감·혀통증·미각이상</li>
+              <li><code>C:\dolmaro-tools\apps\keyword-analyzer\keywords\</code></li>
+              <li><code>01_oral_burning.json</code> — 구강작열감·혀통증·미각이상 / <code>02_shogren.json</code> — 쇼그렌증후군</li>
+              <li><code>03_lupus.json</code> 루푸스 / <code>04_systemic_sclerosis.json</code> 전신경화증 / <code>05_rheumatoid_arthritis.json</code> 류마티스 관절염 / <code>06_fibromyalgia.json</code> 섬유근육통 / <code>07_ankylosing_spondylitis.json</code> 강직성척추염</li>
+              <li><code>08_thyroid.json</code> 갑상선염 / <code>09_peripheral_neuropathy.json</code> 말초신경병증 / <code>10_parkinson.json</code> 파킨슨병 / <code>11_other_autoimmune.json</code> 기타 자가면역질환 / <code>12_general.json</code> 일반질환</li>
             </ul>
+            <p>파일 이름 앞 숫자 순서대로 화면 탭이 놓입니다. (2026-12-19 개편: 2개 → 12개 질환, 키워드 1,381개)</p>
             <p><strong>형식:</strong> <code>"최상"</code>, <code>"상"</code>, <code>"중"</code> 세 카테고리에 문자열 하나씩 추가. 따옴표·쉼표 주의. 저장하면 다음 실행부터 반영.</p>
             <p class="help-tip">💡 WSL에서 Claude Code로 편집했다면 반드시 <code>git push</code> 하세요. Windows에서 편집했다면 다음 자동 실행 때 <code>git pull</code>이 먼저 돌아가니 그냥 저장만 해도 됨.</p>
           </div>
